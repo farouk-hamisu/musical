@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Admin and internal paths
+Disallow: /admin/
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://musical.example.com/sitemap.xml

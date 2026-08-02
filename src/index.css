@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 250 248 244;
+    --fg: 10 10 10;
+    --accent: 212 175 55;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 10 10 10;
+    --fg: 250 248 244;
+    --accent: 212 175 55;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans dark:bg-primary dark:text-ivory;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  ::selection {
+    @apply bg-accent text-primary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  /* Focus visibility for accessibility */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink/20 dark:bg-ivory/15;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+  }
+
+  .dark ::selection {
+    @apply bg-accent text-primary;
+  }
+}
+
+@layer components {
+  .container-lux {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.68rem] font-semibold uppercase tracking-luxury;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-sans text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-ivory hover:bg-ink/80 dark:bg-ivory dark:text-primary dark:hover:bg-ivory/85;
+  }
+  .btn-gold {
+    @apply btn bg-accent text-primary hover:bg-accent-soft hover:shadow-glow;
+  }
+  .btn-outline {
+    @apply btn border border-current bg-transparent hover:bg-ink hover:text-ivory dark:hover:bg-ivory dark:hover:text-primary;
+  }
+  .btn-ghost {
+    @apply btn text-ink/70 hover:text-ink dark:text-ivory/70 dark:hover:text-ivory;
+  }
+
+  .input-lux {
+    @apply w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-ivory/10 dark:bg-primary-soft dark:text-ivory dark:placeholder:text-ivory/30;
+  }
+
+  .label-lux {
+    @apply mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .card-lux {
+    @apply rounded-2xl border border-ink/8 bg-white shadow-card dark:border-ivory/8 dark:bg-surface-dark dark:shadow-dark;
+  }
+
+  .glass {
+    @apply bg-ivory/10 backdrop-blur-xl border border-ivory/15;
+  }
+
+  .glass-dark {
+    @apply bg-primary/60 backdrop-blur-xl border border-ivory/10;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  .divider-gold {
+    @apply mx-auto h-px w-16 bg-accent;
+  }
+
+  .badge-lux {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-3 py-1 font-sans text-[0.65rem] font-semibold uppercase tracking-widest dark:border-ivory/15;
+  }
+
+  .skeleton {
+    @apply bg-ink/10 dark:bg-ivory/10;
+  }
+
+  /* Editorial drop cap utility */
+  .drop-cap::first-letter {
+    @apply float-left mt-1 mr-3 font-display text-6xl font-semibold leading-[0.8] text-accent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}

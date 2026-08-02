@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Static fallback sitemap. Production sitemap is generated live by the
+     Supabase Edge Function `sitemap` (see docs/EDGE_FUNCTIONS.md). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://musical.example.com/</loc></url>
+  <url><loc>https://musical.example.com/celebrities</loc></url>
+  <url><loc>https://musical.example.com/events</loc></url>
+  <url><loc>https://musical.example.com/news</loc></url>
+  <url><loc>https://musical.example.com/gallery</loc></url>
+  <url><loc>https://musical.example.com/videos</loc></url>
+  <url><loc>https://musical.example.com/fan-cards</loc></url>
+  <url><loc>https://musical.example.com/donate</loc></url>
+  <url><loc>https://musical.example.com/about</loc></url>
+  <url><loc>https://musical.example.com/contact</loc></url>
+  <url><loc>https://musical.example.com/faq</loc></url>
+  <url><loc>https://musical.example.com/how-it-works</loc></url>
+</urlset>

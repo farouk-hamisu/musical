@@ -1,0 +1,128 @@
+# =============================================================================
+# MUSICAL — Supabase project configuration
+# Docs: https://supabase.com/docs/reference/config-intro
+# =============================================================================
+
+project_id = "musical"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+reset_on_start = false
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+file_size_limit = "12MiB"
+
+[storage.buckets.gallery]
+public = true
+file_size_limit = "12MiB"
+allowed_mime_types = ["image/png", "image/jpeg", "image/webp", "image/gif"]
+
+[storage.buckets.media]
+public = true
+file_size_limit = "12MiB"
+
+[storage.buckets.avatars]
+public = true
+file_size_limit = "4MiB"
+allowed_mime_types = ["image/png", "image/jpeg", "image/webp"]
+
+[storage.buckets.proofs]
+public = false
+file_size_limit = "12MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:4173"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+# Admin-only platform: anyone who signs up becomes an admin (see handle_new_user).
+# In production, keep enable_signup true for the dashboard, or disable and
+# invite users via the Supabase dashboard instead.
+
+[analytics]
+enabled = true
+
+[edge_runtime]
+enabled = true
+policy = "on_updates"
+
+[functions]
+enabled = true
+verify_jwt = true
+
+[functions.generate-booking-number]
+verify_jwt = true
+
+[functions.generate-order-number]
+verify_jwt = true
+
+[functions.generate-donation-number]
+verify_jwt = true
+
+[functions.generate-card-number]
+verify_jwt = true
+
+[functions.generate-upload-url]
+verify_jwt = true
+
+[functions.send-booking-confirmation]
+verify_jwt = true
+
+[functions.send-contact-reply]
+verify_jwt = true
+
+[functions.newsletter-welcome]
+verify_jwt = true
+
+[functions.donation-receipt]
+verify_jwt = true
+
+[functions.fan-card-activated]
+verify_jwt = true
+
+[functions.validate-payment-proof]
+verify_jwt = true
+
+[functions.notify-admins]
+verify_jwt = true
+
+[functions.expire-fan-cards]
+verify_jwt = false
+
+[functions.search]
+verify_jwt = false
+
+[functions.sitemap]
+verify_jwt = false
+
+[functions.health]
+verify_jwt = false
+
+[functions.send-test-email]
+verify_jwt = true
+
+[functions.admin-activity]
+verify_jwt = true
