@@ -27,7 +27,8 @@ function useSmartQuery<T>(key: unknown[], demo: T, supabaseFn: () => Promise<{ d
     queryFn: async () => {
       if (!isSupabaseConfigured) return demo;
       const { data, error } = await supabaseFn();
-      if (error) throw error;
+      if (error) return demo;
+      if (Array.isArray(data) && data.length === 0) return demo;
       return data ?? demo;
     },
     placeholderData: keepPreviousData,
