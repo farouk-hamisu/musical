@@ -12,7 +12,7 @@ Deno.serve(async (req: Request) => {
       return error('Missing required message fields');
     }
 
-    const supabase = createClient(req);
+    const supabase = createClient(req, { admin: true });
     const { data, error: insertError } = await supabase
       .from('contact_messages')
       .insert({ name, email, subject, message })

@@ -1,4 +1,4 @@
-import { corsHeaders, json, error, handleOptions, createClient } from '../_shared/cors.ts';
+import { corsHeaders, json, error, handleOptions, createClient, opt } from '../_shared/cors.ts';
 
 function makeDonationNumber(): string {
   const year = new Date().getFullYear();
@@ -13,7 +13,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== 'POST') return error('Method not allowed', 405);
   try {
     const body = await req.json();
-    const supabase = createClient(req);
+    const supabase = createClient(req, { admin: true });
 
     const { email, amount } = body;
     if (!email || !amount || Number(amount) <= 0) {
@@ -35,14 +35,14 @@ Deno.serve(async (req: Request) => {
       .from('donations')
       .insert({
         donation_number,
-        celebrity_id: body.celebrity_id ?? null,
-        donor_name: body.donor_name ?? null,
+        celebrity_id: opt(body.celebrity_id),
+        donor_name: opt(body.donor_name),
         email,
         amount: Number(amount),
-        message: body.message ?? null,
+        message: opt(body.message),
         is_anonymous: body.is_anonymous ?? false,
-        payment_method_id: body.payment_method_id ?? null,
-        payment_proof_url: body.payment_proof_url ?? null,
+        payment_method_id: opt(body.payment_method_id),
+        payment_proof_url: opt(body.payment_proof_url),
       })
       .select('donation_number, id')
       .single();

@@ -1,4 +1,4 @@
-import { corsHeaders, json, error, handleOptions, createClient } from '../_shared/cors.ts';
+import { corsHeaders, json, error, handleOptions, createClient, opt } from '../_shared/cors.ts';
 
 function makeOrderNumber(): string {
   const year = new Date().getFullYear();
@@ -13,7 +13,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== 'POST') return error('Method not allowed', 405);
   try {
     const body = await req.json();
-    const supabase = createClient(req);
+    const supabase = createClient(req, { admin: true });
 
     const { full_name, email, tier, card_number } = body;
     if (!full_name || !email || !tier || !card_number) {
@@ -49,12 +49,12 @@ Deno.serve(async (req: Request) => {
         fan_card_id: card.id,
         full_name,
         email,
-        phone: body.phone ?? null,
+        phone: opt(body.phone),
         card_number,
         status: 'pending',
         expires_at: expires_at.toISOString(),
-        payment_method_id: body.payment_method_id ?? null,
-        payment_proof_url: body.payment_proof_url ?? null,
+        payment_method_id: opt(body.payment_method_id),
+        payment_proof_url: opt(body.payment_proof_url),
       })
       .select('order_number, id')
       .single();

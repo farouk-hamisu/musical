@@ -10,7 +10,7 @@ Deno.serve(async (req: Request) => {
     const email = (body?.email ?? '').toString().trim().toLowerCase();
     if (!email || !email.includes('@')) return error('A valid email is required');
 
-    const supabase = createClient(req);
+    const supabase = createClient(req, { admin: true });
     const { data, error: insertError } = await supabase
       .from('newsletter_subscribers')
       .upsert({ email, is_active: true }, { onConflict: 'email', ignoreDuplicates: false })

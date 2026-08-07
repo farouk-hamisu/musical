@@ -1,4 +1,4 @@
-import { corsHeaders, json, error, handleOptions, createClient } from '../_shared/cors.ts';
+import { corsHeaders, json, error, handleOptions, createClient, opt } from '../_shared/cors.ts';
 
 function makeBookingNumber(): string {
   const year = new Date().getFullYear();
@@ -13,7 +13,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== 'POST') return error('Method not allowed', 405);
   try {
     const body = await req.json();
-    const supabase = createClient(req);
+    const supabase = createClient(req, { admin: true });
 
     const { full_name, email, phone, celebrity_id, event_type } = body;
     if (!full_name || !email || !phone || !event_type) {
@@ -35,19 +35,19 @@ Deno.serve(async (req: Request) => {
       .from('bookings')
       .insert({
         booking_number,
-        celebrity_id: celebrity_id || null,
+        celebrity_id: opt(celebrity_id),
         full_name,
         email,
         phone,
-        country: body.country ?? null,
-        city: body.city ?? null,
+        country: opt(body.country),
+        city: opt(body.city),
         event_type,
-        event_date: body.event_date ?? null,
-        venue: body.venue ?? null,
-        budget: body.budget ?? null,
-        notes: body.notes ?? null,
-        preferred_contact_method: body.preferred_contact_method ?? null,
-        attachment_url: body.attachment_url ?? null,
+        event_date: opt(body.event_date),
+        venue: opt(body.venue),
+        budget: opt(body.budget),
+        notes: opt(body.notes),
+        preferred_contact_method: opt(body.preferred_contact_method),
+        attachment_url: opt(body.attachment_url),
       })
       .select('booking_number')
       .single();

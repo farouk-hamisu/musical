@@ -18,6 +18,14 @@ export function error(message: string, status = 400): Response {
   return json({ error: message }, status);
 }
 
+// Normalize form submissions: empty strings become null so optional DB
+// columns (timestamps, numerics, uuids) don't reject them.
+export function opt(value: unknown): string | number | null {
+  if (typeof value !== 'string') return (value as string | number | null) ?? null;
+  const trimmed = value.trim();
+  return trimmed === '' ? null : trimmed;
+}
+
 export function handleOptions(request: Request): Response | null {
   if (request.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
