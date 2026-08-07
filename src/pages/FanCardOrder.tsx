@@ -3,7 +3,6 @@ import { Download, ShieldCheck } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useDropzone } from 'react-dropzone';
 import { Link, useParams } from 'react-router-dom';
 import { z } from 'zod';
 import { SEO } from '@/lib/seo.tsx';
@@ -11,6 +10,7 @@ import { supabase, isSupabaseConfigured, getPublicUrl } from '@/lib/supabase';
 import { useFanCards } from '@/hooks/useContent';
 import { Field, Input } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
+import { PaymentSection } from '@/components/payments/PaymentSection';
 import { formatCurrency, uid } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 
@@ -36,6 +36,7 @@ export default function FanCardOrder() {
   const card = (data ?? []).find((c) => c.tier === tier);
   const style = CARD_STYLES[tier] ?? CARD_STYLES.gold;
   const [proof, setProof] = useState<File | null>(null);
+  const [paymentMethodId, setPaymentMethodId] = useState('');
   const [issued, setIssued] = useState<{ number: string; name: string; email: string } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -46,13 +47,6 @@ export default function FanCardOrder() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<OrderForm>({ resolver: zodResolver(schema) });
-
-  const { getRootProps, getInputProps } = useDropzone({
-    accept: { 'image/*': ['.png', '.jpg', '.jpeg', '.webp'], 'application/pdf': ['.pdf'] },
-    maxFiles: 1,
-    maxSize: 8 * 1024 * 1024,
-    onDrop: (files) => setProof(files[0] ?? null),
-  });
 
   if (!card) {
     return (
@@ -67,7 +61,7 @@ export default function FanCardOrder() {
       if (isSupabaseConfigured) {
         const proofUrl = proof ? await uploadProof(proof) : null;
         const { error } = await supabase.functions.invoke('generate-fan-card', {
-          body: { ...data, tier, card_number: generatedNumber, payment_proof_url: proofUrl },
+          body: { ...data, tier, card_number: generatedNumber, payment_method_id: paymentMethodId || null, payment_proof_url: proofUrl },
         });
         if (error) throw error;
       } else {
@@ -219,10 +213,17 @@ export default function FanCardOrder() {
             </div>
 
             <h3 className="mt-8 font-display text-lg font-semibold">Payment</h3>
-            <div {...getRootProps()} className="mt-4 cursor-pointer rounded-2xl border-2 border-dashed border-ink/15 p-8 text-center transition-colors hover:border-accent dark:border-ivory/15">
-              <input {...getInputProps()} aria-label="Upload payment proof" />
-              <p className="text-sm font-medium">{proof ? proof.name : 'Upload proof of payment'}</p>
-              <p className="mt-1 text-xs text-ink/45 dark:text-ivory/45">Bank transfer or crypto. Instructions sent after order.</p>
+            <p className="mt-2 text-sm text-ink/55 dark:text-ivory/55">
+              Send {formatCurrency(card.price, card.currency)} using your preferred method, then upload proof of payment.
+            </p>
+            <div className="mt-4">
+              <PaymentSection
+                methodId={paymentMethodId}
+                onMethodChange={setPaymentMethodId}
+                proof={proof}
+                onProofChange={setProof}
+                reference={generatedNumber}
+              />
             </div>
 
             <Button type="submit" variant="gold" size="lg" loading={isSubmitting} className="mt-8 w-full">
