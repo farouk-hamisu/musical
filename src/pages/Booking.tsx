@@ -29,7 +29,7 @@ const EVENT_TYPES = [
   'Other',
 ];
 
-const CONTACT_METHODS = ['Email', 'Phone', 'WhatsApp', 'Management Representative'];
+const CONTACT_METHODS = ['WhatsApp', 'Management Representative', 'Customer Support Live Chat'];
 
 const schema = z.object({
   full_name: z.string().min(2, 'Please enter your full name'),
@@ -44,6 +44,7 @@ const schema = z.object({
   budget: z.coerce.number().positive('Enter a valid budget').optional(),
   notes: z.string().optional(),
   preferred_contact_method: z.string().optional(),
+  whatsapp_number: z.string().optional(),
   payment_method_id: z.string().optional(),
   payment_proof_url: z.string().optional(),
 });
@@ -80,6 +81,7 @@ export default function Booking() {
   });
 
   const selectedId = watch('celebrity_id');
+  const contactMethod = watch('preferred_contact_method');
 
   const { getRootProps, getInputProps } = useDropzone({
     accept: { 'application/pdf': ['.pdf'], 'image/*': ['.png', '.jpg', '.jpeg', '.webp'] },
@@ -249,6 +251,11 @@ export default function Booking() {
                   ))}
                 </Select>
               </Field>
+              {contactMethod === 'WhatsApp' && (
+                <Field label="WhatsApp number" error={errors.whatsapp_number?.message} className="sm:col-span-2" hint="We'll use this number to reach you on WhatsApp.">
+                  <Input type="tel" placeholder="+1 555 000 0000" {...register('whatsapp_number')} />
+                </Field>
+              )}
               <Field label="Additional notes" error={errors.notes?.message} className="sm:col-span-2">
                 <Textarea placeholder="Tell us about your event, theme, expectations…" {...register('notes')} />
               </Field>

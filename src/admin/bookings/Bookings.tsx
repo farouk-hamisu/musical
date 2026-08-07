@@ -161,6 +161,7 @@ export default function Bookings() {
                 ['Venue', viewing.venue as string],
                 ['Budget', viewing.budget != null ? formatCurrency(viewing.budget as number) : '—'],
                 ['Preferred Contact', viewing.preferred_contact_method as string],
+                ['WhatsApp Number', viewing.whatsapp_number as string],
                 ['Submitted', formatDate(viewing.created_at as string)],
               ].map(([label, value]) => (
                 <div key={label} className="border-b border-ink/5 pb-2 dark:border-ivory/5">
@@ -178,6 +179,16 @@ export default function Bookings() {
                   <dd>
                     <a href={viewing.attachment_url as string} target="_blank" rel="noopener noreferrer" className="text-accent-deep underline dark:text-accent-soft">
                       Open attachment
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {!!viewing.payment_proof_url && (
+                <div className="sm:col-span-2">
+                  <dt className="font-sans text-xs font-semibold uppercase tracking-widest text-ink/45 dark:text-ivory/45">Payment Proof</dt>
+                  <dd>
+                    <a href={viewing.payment_proof_url as string} target="_blank" rel="noopener noreferrer" className="text-accent-deep underline dark:text-accent-soft">
+                      Open payment proof
                     </a>
                   </dd>
                 </div>

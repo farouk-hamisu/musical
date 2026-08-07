@@ -185,7 +185,10 @@ export interface Database {
           currency: string;
           notes: string | null;
           preferred_contact_method: string | null;
+          whatsapp_number: string | null;
           attachment_url: string | null;
+          payment_method_id: string | null;
+          payment_proof_url: string | null;
           status: BookingStatus;
           admin_notes: string | null;
           created_at: string;
@@ -207,7 +210,10 @@ export interface Database {
           currency?: string;
           notes?: string | null;
           preferred_contact_method?: string | null;
+          whatsapp_number?: string | null;
           attachment_url?: string | null;
+          payment_method_id?: string | null;
+          payment_proof_url?: string | null;
           status?: BookingStatus;
           admin_notes?: string | null;
           created_at?: string;

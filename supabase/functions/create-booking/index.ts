@@ -47,6 +47,7 @@ Deno.serve(async (req: Request) => {
         budget: opt(body.budget),
         notes: opt(body.notes),
         preferred_contact_method: opt(body.preferred_contact_method),
+        whatsapp_number: opt(body.whatsapp_number),
         attachment_url: opt(body.attachment_url),
         payment_method_id: opt(body.payment_method_id),
         payment_proof_url: opt(body.payment_proof_url),
