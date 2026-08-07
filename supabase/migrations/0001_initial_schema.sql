@@ -126,6 +126,19 @@ create table public.booking_history (
   created_at timestamptz not null default now()
 );
 
+create table public.payment_methods (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text not null unique,
+  type public.payment_method_type not null,
+  description text,
+  instructions text,
+  is_active boolean not null default true,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create table public.donations (
   id uuid primary key default gen_random_uuid(),
   donation_number text not null unique,
@@ -198,19 +211,6 @@ create table public.bank_accounts (
   country text,
   currency text not null default 'USD',
   is_active boolean not null default true,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create table public.payment_methods (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  slug text not null unique,
-  type public.payment_method_type not null,
-  description text,
-  instructions text,
-  is_active boolean not null default true,
-  sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

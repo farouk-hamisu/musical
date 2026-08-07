@@ -132,8 +132,8 @@ as $$
       from (select status, count(*) cnt from public.bookings group by status) s
     ),
     'recent_bookings', (
-      select coalesce(jsonb_agg(jsonb_build_object('id', id, 'booking_number', booking_number, 'full_name', full_name, 'event_type', event_type, 'status', status, 'created_at', created_at) order by created_at desc limit 10), '[]'::jsonb)
-      from public.bookings
+      select coalesce(jsonb_agg(jsonb_build_object('id', id, 'booking_number', booking_number, 'full_name', full_name, 'event_type', event_type, 'status', status, 'created_at', created_at) order by created_at desc), '[]'::jsonb)
+      from (select id, booking_number, full_name, event_type, status, created_at from public.bookings order by created_at desc limit 10) r
     )
   );
 $$;

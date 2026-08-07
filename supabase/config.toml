@@ -21,7 +21,7 @@ reset_on_start = false
 enabled = true
 port = 54323
 
-[inbucket]
+[local_smtp]
 enabled = true
 port = 54324
 
@@ -64,14 +64,6 @@ enable_confirmations = false
 
 [analytics]
 enabled = true
-
-[edge_runtime]
-enabled = true
-policy = "on_updates"
-
-[functions]
-enabled = true
-verify_jwt = true
 
 [functions.generate-booking-number]
 verify_jwt = true

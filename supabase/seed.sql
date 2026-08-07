@@ -367,11 +367,11 @@ Mensah remains a sought-after speaker on entrepreneurship and technology and can
 -- Fan cards
 -- -----------------------------------------------------------------------------
 insert into public.fan_cards (id, tier, name, price, currency, duration_months, benefits, badge_color, sort_order, is_active, is_featured) values
-  ('00000000-0000-4000-8000-000000000061', 'silver', 'Silver', 99, 'USD', 12, array['Digital membership card','Priority ticket alerts','Exclusive event access','Monthly newsletter'], '#C0C0C0', 1, true, false),
-  ('00000000-0000-4000-8000-000000000062', 'gold', 'Gold', 249, 'USD', 12, array['Everything in Silver','1x annual meet & greet entry','Early access to fan sales','10% off bookings'], '#D4AF37', 2, true, false),
-  ('00000000-0000-4000-8000-000000000063', 'platinum', 'Platinum', 499, 'USD', 12, array['Everything in Gold','2x annual meet & greet entry','Exclusive merch drops','Birthday video message','15% off bookings'], '#B9C0C7', 3, true, false),
-  ('00000000-0000-4000-8000-000000000064', 'diamond', 'Diamond', 999, 'USD', 12, array['Everything in Platinum','Priority booking concierge','Backstage access at select shows','Limited edition physical card','25% off bookings'], '#A3C3DD', 4, true, false),
-  ('00000000-0000-4000-8000-000000000065', 'vip_elite', 'VIP Elite', 2999, 'USD', 12, array['Everything in Diamond','Private dinner with celebrities','Dedicated 24/7 VIP manager','Invitations to exclusive launches','Complimentary annual event'], '#F0D98C', 5, true, true);
+  ('00000000-0000-4000-8000-000000000061', 'silver', 'Silver', 99, 'USD', 12, to_jsonb(array['Digital membership card','Priority ticket alerts','Exclusive event access','Monthly newsletter']), '#C0C0C0', 1, true, false),
+  ('00000000-0000-4000-8000-000000000062', 'gold', 'Gold', 249, 'USD', 12, to_jsonb(array['Everything in Silver','1x annual meet & greet entry','Early access to fan sales','10% off bookings']), '#D4AF37', 2, true, false),
+  ('00000000-0000-4000-8000-000000000063', 'platinum', 'Platinum', 499, 'USD', 12, to_jsonb(array['Everything in Gold','2x annual meet & greet entry','Exclusive merch drops','Birthday video message','15% off bookings']), '#B9C0C7', 3, true, false),
+  ('00000000-0000-4000-8000-000000000064', 'diamond', 'Diamond', 999, 'USD', 12, to_jsonb(array['Everything in Platinum','Priority booking concierge','Backstage access at select shows','Limited edition physical card','25% off bookings']), '#A3C3DD', 4, true, false),
+  ('00000000-0000-4000-8000-000000000065', 'vip_elite', 'VIP Elite', 2999, 'USD', 12, to_jsonb(array['Everything in Diamond','Private dinner with celebrities','Dedicated 24/7 VIP manager','Invitations to exclusive launches','Complimentary annual event']), '#F0D98C', 5, true, true);
 
 -- -----------------------------------------------------------------------------
 -- Gallery
