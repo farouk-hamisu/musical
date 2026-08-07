@@ -65,6 +65,21 @@ enable_confirmations = false
 [analytics]
 enabled = true
 
+[functions.create-booking]
+verify_jwt = false
+
+[functions.create-donation]
+verify_jwt = false
+
+[functions.generate-fan-card]
+verify_jwt = false
+
+[functions.newsletter-subscription]
+verify_jwt = false
+
+[functions.contact-form]
+verify_jwt = false
+
 [functions.generate-booking-number]
 verify_jwt = true
 

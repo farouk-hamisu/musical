@@ -1,4 +1,5 @@
 // Shared helpers for MUSICAL Edge Functions.
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 
 export const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -27,12 +28,11 @@ export function handleOptions(request: Request): Response | null {
 export function createClient(request: Request, options?: { admin?: boolean }) {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  const { createClient } = await import('@supabase/supabase-js');
   if (options?.admin) {
-    return createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+    return createSupabaseClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
   }
   const authHeader = request.headers.get('Authorization') ?? '';
-  return createClient(supabaseUrl, serviceKey, {
+  return createSupabaseClient(supabaseUrl, serviceKey, {
     auth: { autoRefreshToken: false, persistSession: false },
     global: { headers: { Authorization: authHeader } },
   });
