@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
-import { Calendar, CheckCircle2, FileUp, Mail, Phone, Send } from 'lucide-react';
+import { Calendar, CheckCircle2, FileUp, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDropzone } from 'react-dropzone';
@@ -12,7 +12,6 @@ import { useCelebrities } from '@/hooks/useContent';
 import { Field, Input, Select, Textarea } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
 import { LazyImage } from '@/components/ui/LazyImage';
-import { PaymentSection } from '@/components/payments/PaymentSection';
 import { uid } from '@/lib/utils';
 
 const EVENT_TYPES = [
@@ -57,8 +56,6 @@ export default function Booking() {
   const navigate = useNavigate();
   const { data: celebrities } = useCelebrities();
   const [attachment, setAttachment] = useState<File | null>(null);
-  const [paymentMethodId, setPaymentMethodId] = useState('');
-  const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [confirmation, setConfirmation] = useState<string | null>(null);
 
@@ -103,25 +100,15 @@ export default function Booking() {
     return getPublicUrl('documents', path);
   };
 
-  const uploadProof = async (file: File): Promise<string | null> => {
-    if (!isSupabaseConfigured) return null;
-    const ext = file.name.split('.').pop();
-    const path = `bookings/proofs/${uid('proof-')}.${ext}`;
-    const { error } = await supabase.storage.from('payment-proofs').upload(path, file);
-    if (error) throw error;
-    return getPublicUrl('payment-proofs', path);
-  };
-
   const onSubmit = async (data: BookingForm) => {
-    setUploading(!!attachment || !!paymentProof);
+    setUploading(!!attachment);
     try {
       const attachmentUrl = attachment ? await uploadAttachment(attachment) : null;
-      const proofUrl = paymentProof ? await uploadProof(paymentProof) : null;
       let bookingNumber = `MSL-${Date.now().toString().slice(-6)}`;
 
       if (isSupabaseConfigured) {
         const { data: result, error } = await supabase.functions.invoke('create-booking', {
-          body: { ...data, attachment_url: attachmentUrl, payment_method_id: paymentMethodId || null, payment_proof_url: proofUrl },
+          body: { ...data, attachment_url: attachmentUrl },
         });
         if (error) throw error;
         bookingNumber = result?.booking_number ?? bookingNumber;
@@ -273,15 +260,13 @@ export default function Booking() {
 
             <h3 className="mt-10 font-display text-lg font-semibold">Payment</h3>
             <p className="mt-2 text-sm text-ink/55 dark:text-ivory/55">
-              Choose how you'd like to pay and upload proof of your transfer. Your booking is confirmed once payment is verified.
+              For payment details and secure transfer instructions, please contact our support team through the live chat.
             </p>
-            <div className="mt-4">
-              <PaymentSection
-                methodId={paymentMethodId}
-                onMethodChange={setPaymentMethodId}
-                proof={paymentProof}
-                onProofChange={setPaymentProof}
-              />
+            <div className="mt-4 rounded-2xl border border-accent/30 bg-accent/10 p-6 text-center">
+              <MessageCircle className="mx-auto h-7 w-7 text-accent-deep dark:text-accent-soft" />
+              <p className="mt-3 text-sm font-medium">
+                Use the live chat widget to speak with our concierge team about payment for this booking.
+              </p>
             </div>
 
             <Button type="submit" variant="gold" size="lg" loading={isSubmitting || uploading} className="mt-8 w-full">

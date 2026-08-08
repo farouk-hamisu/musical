@@ -1,17 +1,16 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Download, ShieldCheck } from 'lucide-react';
+import { Download, MessageCircle, ShieldCheck } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useParams } from 'react-router-dom';
 import { z } from 'zod';
 import { SEO } from '@/lib/seo.tsx';
-import { supabase, isSupabaseConfigured, getPublicUrl } from '@/lib/supabase';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useFanCards } from '@/hooks/useContent';
 import { Field, Input } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
-import { PaymentSection } from '@/components/payments/PaymentSection';
-import { formatCurrency, uid } from '@/lib/utils';
+import { formatCurrency } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 
 const schema = z.object({
@@ -35,8 +34,6 @@ export default function FanCardOrder() {
   const { data } = useFanCards();
   const card = (data ?? []).find((c) => c.tier === tier);
   const style = CARD_STYLES[tier] ?? CARD_STYLES.gold;
-  const [proof, setProof] = useState<File | null>(null);
-  const [paymentMethodId, setPaymentMethodId] = useState('');
   const [issued, setIssued] = useState<{ number: string; name: string; email: string } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -59,9 +56,8 @@ export default function FanCardOrder() {
   const onSubmit = async (data: OrderForm) => {
     try {
       if (isSupabaseConfigured) {
-        const proofUrl = proof ? await uploadProof(proof) : null;
         const { error } = await supabase.functions.invoke('generate-fan-card', {
-          body: { ...data, tier, card_number: generatedNumber, payment_method_id: paymentMethodId || null, payment_proof_url: proofUrl },
+          body: { ...data, tier, card_number: generatedNumber },
         });
         if (error) throw error;
       } else {
@@ -72,14 +68,6 @@ export default function FanCardOrder() {
     } catch (e) {
       console.error(e);
     }
-  };
-
-  const uploadProof = async (file: File) => {
-    const ext = file.name.split('.').pop();
-    const path = `fan-cards/proofs/${uid('proof-')}.${ext}`;
-    const { error } = await supabase.storage.from('payment-proofs').upload(path, file);
-    if (error) throw error;
-    return getPublicUrl('payment-proofs', path);
   };
 
   const downloadCard = () => {
@@ -214,23 +202,20 @@ export default function FanCardOrder() {
 
             <h3 className="mt-8 font-display text-lg font-semibold">Payment</h3>
             <p className="mt-2 text-sm text-ink/55 dark:text-ivory/55">
-              Send {formatCurrency(card.price, card.currency)} using your preferred method, then upload proof of payment.
+              For payment details and secure transfer instructions, please contact our support team through the live chat.
             </p>
-            <div className="mt-4">
-              <PaymentSection
-                methodId={paymentMethodId}
-                onMethodChange={setPaymentMethodId}
-                proof={proof}
-                onProofChange={setProof}
-                reference={generatedNumber}
-              />
+            <div className="mt-4 rounded-2xl border border-accent/30 bg-accent/10 p-6 text-center">
+              <MessageCircle className="mx-auto h-7 w-7 text-accent-deep dark:text-accent-soft" />
+              <p className="mt-3 text-sm font-medium">
+                Use the live chat widget to speak with our concierge team about payment for your {style.label} card.
+              </p>
             </div>
 
             <Button type="submit" variant="gold" size="lg" loading={isSubmitting} className="mt-8 w-full">
               {isSubmitting ? 'Processing…' : `Order ${style.label} for ${formatCurrency(card.price, card.currency)}`}
             </Button>
             <p className="mt-4 text-center text-xs text-ink/45 dark:text-ivory/45">
-              Your card activates once payment is verified by our team.
+              Your card activates once payment is arranged with our team.
             </p>
           </form>
 
