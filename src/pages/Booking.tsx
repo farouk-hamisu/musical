@@ -12,6 +12,7 @@ import { useCelebrities } from '@/hooks/useContent';
 import { Field, Input, Select, Textarea } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
 import { LazyImage } from '@/components/ui/LazyImage';
+import { openLiveChat } from '@/lib/livechat';
 import { uid } from '@/lib/utils';
 
 const EVENT_TYPES = [
@@ -267,6 +268,9 @@ export default function Booking() {
               <p className="mt-3 text-sm font-medium">
                 Use the live chat widget to speak with our concierge team about payment for this booking.
               </p>
+              <Button type="button" variant="gold" onClick={openLiveChat} className="mt-4">
+                <MessageCircle className="h-4 w-4" /> Open live chat
+              </Button>
             </div>
 
             <Button type="submit" variant="gold" size="lg" loading={isSubmitting || uploading} className="mt-8 w-full">

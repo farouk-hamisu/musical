@@ -10,6 +10,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useFanCards } from '@/hooks/useContent';
 import { Field, Input } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
+import { openLiveChat } from '@/lib/livechat';
 import { formatCurrency } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 
@@ -209,6 +210,9 @@ export default function FanCardOrder() {
               <p className="mt-3 text-sm font-medium">
                 Use the live chat widget to speak with our concierge team about payment for your {style.label} card.
               </p>
+              <Button type="button" variant="gold" onClick={openLiveChat} className="mt-4">
+                <MessageCircle className="h-4 w-4" /> Open live chat
+              </Button>
             </div>
 
             <Button type="submit" variant="gold" size="lg" loading={isSubmitting} className="mt-8 w-full">
