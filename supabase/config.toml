@@ -3,7 +3,7 @@
 # Docs: https://supabase.com/docs/reference/config-intro
 # =============================================================================
 
-project_id = "musical"
+project_id = "crxqgiedyiuanrwspbxn"
 
 [api]
 enabled = true

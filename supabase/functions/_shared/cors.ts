@@ -1,5 +1,5 @@
 // Shared helpers for MUSICAL Edge Functions.
-import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { createClient as createSupabaseClient } from 'jsr:@supabase/supabase-js@2';
 
 export const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
